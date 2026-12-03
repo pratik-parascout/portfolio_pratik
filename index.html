@@ -78,7 +78,7 @@
         padding: 46px 36px 90px;
       }
 
-      /* Subtle floating index pill */
+      /* Floating Index Pill */
       .quick-nav {
         position: fixed;
         bottom: 24px;
@@ -112,7 +112,7 @@
         border-color: #ffffff;
       }
 
-      /* Shared organic shapes matching reference */
+      /* Organic Monochrome Frames */
       .frame {
         position: relative;
         overflow: hidden;
@@ -155,7 +155,7 @@
     ========================================= */
       .hero-top {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
+        grid-template-columns: 1.15fr 0.85fr;
         align-items: start;
         gap: 32px;
         margin-bottom: 58px;
@@ -249,7 +249,7 @@
         align-self: end;
         padding-bottom: 14px;
         color: #d6d6d6;
-        max-width: 310px;
+        max-width: 320px;
       }
 
       .about-copy p + p {
@@ -257,7 +257,7 @@
       }
 
       /* =========================================
-       BAND 3: MY STYLE OF ENGINEERING
+       BAND 3: MY STYLE OF ENGINEERING & AI FOCUS
     ========================================= */
       .style-top {
         display: grid;
@@ -292,8 +292,14 @@
       }
 
       .style-copy {
-        max-width: 270px;
+        max-width: 290px;
         color: #d6d6d6;
+      }
+
+      .style-copy p + p {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12.5px;
       }
 
       /* =========================================
@@ -311,7 +317,7 @@
         color: #d6d6d6;
         font-size: 13px;
         padding-top: 26px;
-        max-width: 280px;
+        max-width: 290px;
       }
 
       .work1-right-rect {
@@ -377,16 +383,17 @@
 
       .project-name {
         font-family: 'Bodoni Moda', serif;
-        font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+        font-size: clamp(1.35rem, 2.3vw, 2rem);
         color: #fff;
         margin-bottom: 8px;
+        line-height: 1.2;
       }
 
       .project-stack {
         font-size: 12px;
         color: #d4d4d4;
         margin-bottom: 14px;
-        max-width: 400px;
+        max-width: 420px;
       }
 
       .project-cta {
@@ -449,15 +456,78 @@
       .work2-caption {
         color: #d6d6d6;
         font-size: 12.5px;
-        max-width: 240px;
+        max-width: 255px;
       }
 
       /* =========================================
-       BAND 6: EDUCATION & SPECIALIZATION
+       BAND 6: SELECTED WORK 03 (SECURE QPD)
+    ========================================= */
+      .work3-band {
+        margin-bottom: 135px;
+      }
+
+      .work3-top {
+        display: grid;
+        grid-template-columns: 0.85fr 1.25fr 0.7fr;
+        gap: 34px;
+        align-items: center;
+        margin-bottom: 48px;
+      }
+
+      .work3-bottom {
+        display: grid;
+        grid-template-columns: 1.45fr 0.55fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .work3-pill {
+        width: 100%;
+        aspect-ratio: 16 / 7.5;
+      }
+
+      .work3-circle {
+        width: 100%;
+        max-width: 210px;
+        aspect-ratio: 1 / 1;
+        justify-self: end;
+      }
+
+      /* =========================================
+       BAND 7: SELECTED WORK 04 (BIOMETRIC AMS)
+    ========================================= */
+      .work4-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.2fr 0.8fr;
+        gap: 38px;
+        align-items: center;
+        margin-bottom: 140px;
+      }
+
+      .work4-left {
+        display: flex;
+        flex-direction: column;
+        gap: 38px;
+      }
+
+      .work4-squircle {
+        width: 100%;
+        max-width: 350px;
+        aspect-ratio: 1 / 1.08;
+        margin: 0 auto;
+      }
+
+      .work4-rect {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+      }
+
+      /* =========================================
+       BAND 8: EXPERIENCE, EDUCATION & SPECIALIZATION
     ========================================= */
       .credentials-band {
         display: grid;
-        grid-template-columns: 1.5fr 0.7fr;
+        grid-template-columns: 1.55fr 0.65fr;
         gap: 54px;
         align-items: start;
         margin-bottom: 140px;
@@ -466,13 +536,13 @@
       .cred-table {
         display: flex;
         flex-direction: column;
-        gap: 54px;
-        padding-top: 20px;
+        gap: 52px;
+        padding-top: 16px;
       }
 
       .cred-row {
         display: grid;
-        grid-template-columns: 0.65fr 1.35fr;
+        grid-template-columns: 0.62fr 1.38fr;
         gap: 28px;
         align-items: start;
       }
@@ -501,7 +571,7 @@
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
         color: #d6d6d6;
         font-size: 13px;
       }
@@ -510,6 +580,11 @@
         content: '• ';
         color: #ffffff;
         margin-right: 4px;
+      }
+
+      .spec-bullets strong {
+        color: #ffffff;
+        font-weight: 500;
       }
 
       .cred-visuals {
@@ -532,7 +607,7 @@
       }
 
       /* =========================================
-       BAND 7: WORK WITH ME
+       BAND 9: WORK WITH ME
     ========================================= */
       .contact-top {
         display: grid;
@@ -629,7 +704,7 @@
       .modal-sheet {
         background: #080808;
         border: 1px solid var(--hairline);
-        max-width: 720px;
+        max-width: 740px;
         width: 100%;
         max-height: 86vh;
         overflow-y: auto;
@@ -707,7 +782,7 @@
       .index-links {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
         margin-top: 20px;
       }
 
@@ -715,12 +790,12 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 12px 0;
+        padding: 11px 0;
         border-bottom: 1px solid var(--hairline);
         color: #fff;
         text-decoration: none;
         font-family: 'Bodoni Moda', serif;
-        font-size: 1.35rem;
+        font-size: 1.25rem;
         cursor: pointer;
         background: none;
         border-left: none;
@@ -795,6 +870,9 @@
         .work1-top,
         .work1-bottom,
         .work2-grid,
+        .work3-top,
+        .work3-bottom,
+        .work4-grid,
         .credentials-band,
         .cred-row,
         .contact-top,
@@ -809,6 +887,7 @@
         }
 
         .work1-right-rect,
+        .work3-circle,
         .contact-pill,
         .cred-visuals {
           justify-self: start;
@@ -838,11 +917,11 @@
 
           <div class="hero-meta-cols">
             <div>
-              <strong>Assistant Software Developer</strong>
-              Technotouch Solutions Pvt. Ltd.
+              <strong>Software Developer</strong>
+              Backend Engineering &bull; AI Engineering
             </div>
             <div>
-              <strong>Full-Stack Systems</strong>
+              <strong>Technotouch Solutions Pvt. Ltd.</strong>
               Howrah &amp; Lucknow, India
             </div>
           </div>
@@ -870,19 +949,19 @@
 
         <div class="about-copy">
           <p>
-            My journey into software engineering began with foundational
-            computer science and evolved into building resilient, full-stack web
-            architectures.
+            Software Developer experienced in building enterprise applications,
+            secure backend systems, and REST APIs with Node.js, Express.js,
+            relational databases, and multi-tenant architecture.
           </p>
           <p>
-            Currently working as an Assistant Software Developer at Technotouch
-            Solutions Pvt. Ltd., engineering enterprise portals and multi-tenant
-            ERP systems.
+            Currently an Assistant Software Developer at Technotouch Solutions
+            Pvt. Ltd., while expanding into AI Engineering through Python,
+            FastAPI, Prompt Engineering, and Context Engineering.
           </p>
         </div>
       </section>
 
-      <!-- BAND 3: MY STYLE OF ENGINEERING -->
+      <!-- BAND 3: MY STYLE OF ENGINEERING & AI FOCUS -->
       <section id="style" class="reveal">
         <div class="style-top">
           <h2 class="section-heading">
@@ -905,15 +984,21 @@
 
           <div class="style-copy">
             <p>
-              I approach architecture from the database index upward—combining
-              clean Node.js APIs, normalized MSSQL schemas, automated audit
-              engines, and responsive React interfaces.
+              I build systems with defense-in-depth and clean data
+              architecture—combining hybrid cryptography (AES-256-GCM, RSA-OAEP,
+              ECDH), tamper-evident HMAC audit logs, multi-tenant SQL Server
+              design, and React interfaces.
+            </p>
+            <p>
+              AI Engineering (Currently Learning): Python, FastAPI, Prompt
+              Engineering, and Context Engineering for practical AI-powered
+              backend applications.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- BAND 4: SELECTED WORK 01 (EMPLOYEE PORTAL) -->
+      <!-- BAND 4: SELECTED WORK 01 (EMPLOYEE MANAGEMENT PORTAL) -->
       <section id="work-1" class="reveal">
         <div class="work1-top">
           <h2 class="section-heading">
@@ -922,9 +1007,9 @@
           </h2>
 
           <p class="work-blurb">
-            A full-stack workforce platform unifying biometric attendance
-            tracking, leave approvals, automated email workflows, and
-            JWT-hardened security.
+            Employee Management Portal — Full-stack workforce system unifying
+            biometric attendance, correction requests, leave approvals, IP-based
+            location lookup, and RBAC security.
           </p>
 
           <div class="frame shape-rect work1-right-rect">
@@ -946,9 +1031,10 @@
               <span class="project-kicker"
                 >Project 01 // Full-Stack Web Application</span
               >
-              <h3 class="project-name">Employee Portal</h3>
+              <h3 class="project-name">Employee Management Portal</h3>
               <p class="project-stack">
-                Node.js • Express.js • Sequelize ORM • MSSQL • React • Vite
+                Node.js • Express.js • Sequelize ORM • SQL Server • React • Vite
+                • Tailwind CSS
               </p>
               <span class="project-cta"
                 >Inspect Architecture &amp; Features ↗</span
@@ -958,7 +1044,7 @@
         </div>
       </section>
 
-      <!-- BAND 5: SELECTED WORK 02 (SCHOOL ERP) -->
+      <!-- BAND 5: SELECTED WORK 02 (SCHOOL ERP SYSTEM) -->
       <section id="work-2" class="reveal">
         <div class="work2-grid">
           <div class="work2-left-stack">
@@ -978,10 +1064,13 @@
           >
             <canvas class="mono-art" data-art="sea"></canvas>
             <div class="project-overlay">
-              <span class="project-kicker">Project 02 // Multi-Tenant ERP</span>
+              <span class="project-kicker"
+                >Project 02 // Full-Stack Multi-Tenant ERP</span
+              >
               <h3 class="project-name">School ERP System</h3>
               <p class="project-stack">
-                Node.js • Knex.js • MSSQL • Jest • React • Vite
+                Node.js • Express.js • Knex.js • SQL Server • React • Vite •
+                Tailwind CSS • Jest
               </p>
               <span class="project-cta"
                 >Inspect Architecture &amp; Features ↗</span
@@ -995,23 +1084,130 @@
             </div>
 
             <p class="work2-caption">
-              Multi-tenant database provisioning, temporal concession audits,
-              receipt rollbacks, and Jest CI/CD verification.
+              Tenant-specific database isolation, installment fee ledgers,
+              payment reconciliation, automated daily fine jobs, and integration
+              test suites.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- BAND 6: EDUCATION & SPECIALIZATION -->
+      <!-- BAND 6: SELECTED WORK 03 (SECURE QUESTION PAPER DELIVERY SYSTEM) -->
+      <section id="work-3" class="work3-band reveal">
+        <div class="work3-top">
+          <h2 class="section-heading">
+            Selected<br />
+            Work
+          </h2>
+
+          <p class="work-blurb">
+            Secure Question Paper Delivery System (QPD) — End-to-end encrypted
+            backend featuring hybrid cryptography, dual-key exam-day
+            authorization, TOTP MFA, and HMAC-SHA256 tamper-evident logs.
+          </p>
+
+          <div class="frame shape-rect work1-right-rect">
+            <canvas class="mono-art" data-art="cipher"></canvas>
+          </div>
+        </div>
+
+        <div class="work3-bottom">
+          <div
+            class="frame shape-pill work3-pill project-trigger"
+            onclick="openProject('qpd')"
+          >
+            <canvas class="mono-art" data-art="obsidian"></canvas>
+            <div class="project-overlay">
+              <span class="project-kicker"
+                >Project 03 // Backend &amp; Security Engineering</span
+              >
+              <h3 class="project-name">
+                Secure Question Paper Delivery System (QPD)
+              </h3>
+              <p class="project-stack">
+                Node.js 20 • Express.js • Sequelize 6 • SQL Server 2022 •
+                AES-256-GCM • RSA-4096-OAEP • ECDH P-256 • Argon2id • Jest
+              </p>
+              <span class="project-cta"
+                >Inspect Cryptography &amp; 48 Tests ↗</span
+              >
+            </div>
+          </div>
+
+          <div class="frame shape-circle work3-circle">
+            <canvas class="mono-art" data-art="stone"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 7: SELECTED WORK 04 (ENTERPRISE BIOMETRIC ATTENDANCE MANAGEMENT) -->
+      <section id="work-4" class="reveal">
+        <div class="work4-grid">
+          <div class="work4-left">
+            <h2 class="section-heading">
+              Selected<br />
+              Work
+            </h2>
+
+            <p class="work2-caption">
+              Multi-university biometric attendance platform with runtime tenant
+              resolution, bulk CSV/Excel rollback imports, device conflict
+              handling, and Swagger/OpenAPI docs.
+            </p>
+          </div>
+
+          <div
+            class="frame shape-squircle work4-squircle project-trigger"
+            onclick="openProject('biometric')"
+          >
+            <canvas class="mono-art" data-art="waves"></canvas>
+            <div class="project-overlay">
+              <span class="project-kicker"
+                >Project 04 // Multi-Tenant Full-Stack Platform</span
+              >
+              <h3 class="project-name">
+                Enterprise Biometric Attendance System
+              </h3>
+              <p class="project-stack">
+                Node.js • Express 5 • React 19 • Sequelize 6 • SQL Server •
+                TanStack Query • Zustand • Zod • Pino
+              </p>
+              <span class="project-cta"
+                >Inspect Architecture &amp; Modules ↗</span
+              >
+            </div>
+          </div>
+
+          <div class="frame shape-rect work4-rect">
+            <canvas class="mono-art" data-art="lattice"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 8: EXPERIENCE, EDUCATION, AI & SPECIALIZATION -->
       <section id="credentials" class="credentials-band reveal">
         <div class="cred-table">
+          <div class="cred-row">
+            <div class="cred-label">Experience</div>
+            <div class="cred-list">
+              <div>
+                <strong>Assistant Software Developer</strong>
+                Technotouch Solutions Pvt. Ltd. | Lucknow, India | Nov 2025 –
+                Present<br />
+                Developing enterprise software solutions with emphasis on
+                backend services, database architecture, application security,
+                and full-stack feature delivery.
+              </div>
+            </div>
+          </div>
+
           <div class="cred-row">
             <div class="cred-label">Education</div>
             <div class="cred-list">
               <div>
-                <strong>B.Tech, Computer Science &amp; Engineering</strong>
+                <strong>B.Tech, Computer Science and Engineering</strong>
                 2019–2023, Dr. A.P.J. Abdul Kalam Technical University, Lucknow
-                (GPA: 7.38)
+                (CGPA: 7.38)
               </div>
               <div>
                 <strong>Higher Secondary &amp; Secondary</strong>
@@ -1020,8 +1216,20 @@
               </div>
               <div>
                 <strong>Certifications</strong>
-                Computer System Security — IIT Kanpur (Mar 2021)<br />
-                Web Development (Jul 2023)
+                Computer System Security – IIT Kanpur (March 2021)<br />
+                Web Development (July 2023)
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-row">
+            <div class="cred-label">AI Engineering</div>
+            <div class="cred-list">
+              <div>
+                <strong>Currently Learning</strong>
+                Current focus: Python, FastAPI, Prompt Engineering and Context
+                Engineering. Developing foundations for building AI-powered
+                backend applications.
               </div>
             </div>
           </div>
@@ -1030,16 +1238,33 @@
             <div class="cred-label">Specialization</div>
             <ul class="spec-bullets">
               <li>
-                Languages: C++, JavaScript, Python, TypeScript, MySQL, HTML,
-                CSS, Bootstrap
+                <strong>Programming:</strong> JavaScript, Python, TypeScript,
+                C++, SQL
               </li>
               <li>
-                Backend &amp; DB: Node.js, Express.js, Sequelize ORM, Knex.js,
-                MSSQL, MongoDB, Jest
+                <strong>Backend:</strong> Node.js, Express.js, FastAPI, REST
+                APIs, Sequelize, Knex
               </li>
-              <li>Frontend Systems: React, Vite, Tailwind CSS</li>
-              <li>Cloud &amp; DevOps: AWS, Nginx, Jenkins, GitHub, VS Code</li>
-              <li>Spoken Languages: English, Hindi</li>
+              <li>
+                <strong>Frontend:</strong> React, Vite, Tailwind CSS, HTML, CSS,
+                Bootstrap
+              </li>
+              <li>
+                <strong>Databases:</strong> Microsoft SQL Server, MySQL, MongoDB
+              </li>
+              <li>
+                <strong>AI Engineering:</strong> Prompt Engineering, Context
+                Engineering, Python, FastAPI (learning)
+              </li>
+              <li>
+                <strong>Security &amp; Architecture:</strong> JWT, RBAC,
+                multi-tenant architecture, AES-256-GCM, RSA-OAEP, ECDH, HMAC
+              </li>
+              <li>
+                <strong>Tools &amp; Infrastructure:</strong> Git, GitHub, AWS,
+                Nginx, Jenkins, Swagger/OpenAPI, Jest, VS Code
+              </li>
+              <li><strong>Languages:</strong> English, Hindi</li>
             </ul>
           </div>
         </div>
@@ -1054,7 +1279,7 @@
         </div>
       </section>
 
-      <!-- BAND 7: WORK WITH ME -->
+      <!-- BAND 9: WORK WITH ME -->
       <section id="contact" class="reveal">
         <div class="contact-top">
           <h2 class="section-heading">
@@ -1117,7 +1342,11 @@
       <div class="modal-sheet">
         <button class="modal-close" id="project-modal-close">✕</button>
         <div class="project-kicker" id="pm-kicker"></div>
-        <h2 id="pm-title" style="font-size: 2rem; margin-bottom: 8px"></h2>
+        <h2 id="pm-title" style="font-size: 1.95rem; margin-bottom: 8px"></h2>
+        <p
+          id="pm-summary"
+          style="color: #d6d6d6; font-size: 13.5px; margin-bottom: 14px"
+        ></p>
         <div class="modal-tags" id="pm-tags"></div>
         <div
           style="
@@ -1128,23 +1357,9 @@
             margin-top: 18px;
           "
         >
-          Key Features
+          Key Architecture &amp; Implementation
         </div>
         <ul class="modal-features" id="pm-features"></ul>
-        <div
-          style="
-            font-size: 11px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--muted);
-          "
-        >
-          Contributions
-        </div>
-        <p
-          id="pm-contrib"
-          style="color: #ffffff; margin-top: 8px; font-size: 13.5px"
-        ></p>
       </div>
     </div>
 
@@ -1175,7 +1390,7 @@
 
     <!-- QUICK INDEX MODAL (Ctrl + K) -->
     <div class="modal-backdrop" id="index-modal">
-      <div class="modal-sheet" style="max-width: 520px">
+      <div class="modal-sheet" style="max-width: 540px">
         <button class="modal-close" id="index-modal-close">✕</button>
         <div class="project-kicker">Portfolio Index</div>
         <h2 style="font-size: 1.85rem">Navigate</h2>
@@ -1184,7 +1399,7 @@
             >About Me <span>01</span></a
           >
           <a href="#style" class="index-item" onclick="closeModals()"
-            >Style of Engineering <span>02</span></a
+            >Engineering &amp; AI Focus <span>02</span></a
           >
           <button
             class="index-item"
@@ -1193,7 +1408,7 @@
               openProject('employee');
             "
           >
-            Employee Portal <span>Project 01 ↗</span>
+            Employee Management Portal <span>Work 01 ↗</span>
           </button>
           <button
             class="index-item"
@@ -1202,10 +1417,28 @@
               openProject('erp');
             "
           >
-            School ERP System <span>Project 02 ↗</span>
+            School ERP System <span>Work 02 ↗</span>
+          </button>
+          <button
+            class="index-item"
+            onclick="
+              closeModals();
+              openProject('qpd');
+            "
+          >
+            Secure Paper Delivery (QPD) <span>Work 03 ↗</span>
+          </button>
+          <button
+            class="index-item"
+            onclick="
+              closeModals();
+              openProject('biometric');
+            "
+          >
+            Biometric Attendance System <span>Work 04 ↗</span>
           </button>
           <a href="#credentials" class="index-item" onclick="closeModals()"
-            >Education &amp; Specialization <span>03</span></a
+            >Experience, Education &amp; Skills <span>03</span></a
           >
           <a href="#contact" class="index-item" onclick="closeModals()"
             >Work with Me <span>04</span></a
@@ -1223,58 +1456,101 @@
       const projects = {
         employee: {
           kicker: 'Technotouch Solutions Pvt. Ltd. // Selected Work 01',
-          title: 'Employee Portal — Full-Stack Web Application',
+          title: 'Employee Management Portal | Full-Stack Web Application',
+          summary:
+            'Enterprise workforce management application covering biometric attendance, employee lifecycle, approval workflows, and role-based administrative control.',
           tags: [
             'Node.js',
             'Express.js',
             'Sequelize ORM',
-            'MSSQL',
+            'Microsoft SQL Server',
             'React',
             'Vite',
             'JavaScript',
-            'HTML',
-            'CSS',
+            'Tailwind CSS',
           ],
           features: [
-            'Comprehensive employee management system with registration, profile updates, document uploads, and biometric insights.',
-            'Attendance tracking with real-time monitoring, correction requests, half-day approvals, and automated recomputation.',
-            'Leave management including request submissions, approval workflows, holiday tracking, and action logging.',
-            'Admin dashboard for employee oversight, attendance management, email settings, and system administration.',
-            'Automated email notifications for birthdays, password resets, feedback, and administrative actions.',
-            'Location services with pincode-based lookup, district/state mapping, and address validation.',
-            'Security implementation including JWT authentication, rate limiting, password reset functionality, and data validation.',
-            'Database architecture with migrations, seeders, and performance indexes for efficient data handling.',
+            'Developed employee management features for registration, profile updates, document uploads and biometric attendance.',
+            'Implemented attendance tracking, correction requests, half-day approvals, leave workflows and automated attendance recomputation.',
+            'Built administrative dashboards, approval workflows, holiday tracking, action logging and role-based access controls.',
+            'Integrated email notifications, password reset flows and location services using IP-based lookup and address validation.',
+            'Designed database models, migrations, seeders and indexes to support reliable data handling.',
           ],
-          contrib:
-            'Designed and developed backend REST APIs, integrated frontend components using React, implemented database models and associations, and ensured application security and scalability.',
         },
         erp: {
           kicker: 'Technotouch Solutions Pvt. Ltd. // Selected Work 02',
-          title: 'School ERP System — Full-Stack Web Application',
+          title: 'School ERP System | Full-Stack Web Application',
+          summary:
+            'Multi-tenant school management platform providing tenant-isolated databases, installment fee ledgers, reconciliation, and automated billing jobs.',
           tags: [
             'Node.js',
             'Express.js',
             'Knex.js',
-            'MSSQL',
-            'Jest',
-            'Vite',
+            'Microsoft SQL Server',
             'React',
+            'Vite',
             'JavaScript',
-            'HTML',
-            'CSS',
+            'Tailwind CSS',
+            'Jest',
           ],
           features: [
-            'Comprehensive fee management module with installment-based ledgers, late fine calculations, and waiver processing.',
-            'Multi-tenant architecture supporting multiple school databases with provisioning and soft delete capabilities.',
-            'Temporal audit system for concessions, violations detection, and repair scripts to maintain data integrity.',
-            'Receipt auditing and rollback mechanisms with automated fixes for duplicate reversals and adjustments.',
-            'Ledger UI and reporting with phase-wise integrations, including executive summaries and migration checklists.',
-            'Automated jobs for daily late fees, concession applications, and student fee item regenerations.',
-            'Admin tools for school management, including password re-encryption, department migrations, and seed data handling.',
-            'Testing suite with Jest for unit tests, integration tests, and CI/CD pipeline support.',
+            'Developed a multi-tenant school management platform with tenant-specific databases and data isolation.',
+            'Implemented fee management with installment-based ledgers, late-fine calculations, concessions and waiver processing.',
+            'Built receipt auditing, ledger reporting, payment reconciliation, financial reporting and migration workflows.',
+            'Developed automated jobs for daily late fees, concession applications and student fee-item generation.',
+            'Implemented database migrations, audit scripts, seed-data management, query optimization and integration tests.',
           ],
-          contrib:
-            'Designed and developed backend services for fee snapshots and ledger building, implemented database migrations and audit scripts, integrated frontend components with Vite and React, ensured multi-tenant data security, and optimized performance through query normalization and indexing.',
+        },
+        qpd: {
+          kicker: 'Selected Engineering Project 03 // Backend Engineering',
+          title: 'Secure Question Paper Delivery System (QPD)',
+          summary:
+            'Designed and developed the complete backend for a secure examination paper distribution platform, covering encrypted document storage, device-bound access, examination-day authorization and auditability.',
+          tags: [
+            'Node.js 20',
+            'Express.js',
+            'Sequelize 6',
+            'SQL Server 2022',
+            'AES-256-GCM',
+            'RSA-4096-OAEP',
+            'ECDH P-256',
+            'Argon2id',
+            'Jest',
+          ],
+          features: [
+            'Implemented hybrid encryption using AES-256-GCM, RSA-4096-OAEP and ECDH P-256 for protected paper storage and secure key delivery.',
+            'Built a dual-key examination-day ceremony requiring independent Centre Superintendent and Observer authorization before paper decryption.',
+            'Implemented device-bound authentication, JWT access tokens, single-use refresh-token rotation and mandatory TOTP MFA for SuperAdmins.',
+            'Designed tamper-evident audit logging using HMAC-SHA256 hash chains, insert-only runtime database permissions and scheduled integrity checks.',
+            'Developed examination scheduling, automated paper delivery, correction handling, print controls and center-scoped access workflows.',
+            'Implemented Android tablet registration, approval and time-restricted paper access; added 48 unit and integration tests across six suites.',
+          ],
+        },
+        biometric: {
+          kicker: 'Selected Engineering Project 04 // Full-Stack Application',
+          title: 'Enterprise Biometric Attendance Management System',
+          summary:
+            'Developed both backend APIs and frontend administration interfaces for an enterprise biometric attendance platform serving a multi-university, multi-tenant operating model.',
+          tags: [
+            'Node.js',
+            'Express 5',
+            'React 19',
+            'Sequelize 6',
+            'SQL Server',
+            'TanStack Query',
+            'Zustand',
+            'React Hook Form',
+            'Zod',
+            'Pino',
+          ],
+          features: [
+            'Designed global and university-specific database architecture with runtime tenant resolution and tenant provisioning.',
+            'Implemented granular RBAC, JWT authentication, refresh-token management and audit logging.',
+            'Built modules for student records, biometric data, attendance, exam scheduling, device registration, imports and reporting.',
+            'Developed bulk CSV/Excel import workflows with rollback support and device synchronization with conflict handling.',
+            'Built reusable, configuration-driven CRUD interfaces using React, TanStack Query, Zustand, React Hook Form and Zod.',
+            'Integrated structured logging and Swagger/OpenAPI documentation.',
+          ],
         },
       };
 
@@ -1293,13 +1569,13 @@
         if (!p) return;
         document.getElementById('pm-kicker').textContent = p.kicker;
         document.getElementById('pm-title').textContent = p.title;
+        document.getElementById('pm-summary').textContent = p.summary;
         document.getElementById('pm-tags').innerHTML = p.tags
           .map((t) => `<span class="modal-tag">${t}</span>`)
           .join('');
         document.getElementById('pm-features').innerHTML = p.features
           .map((f) => `<li>${f}</li>`)
           .join('');
-        document.getElementById('pm-contrib').textContent = p.contrib;
         projectModal.classList.add('open');
       }
 
@@ -1461,6 +1737,39 @@
             ctx.lineTo(px + 8, py + 12);
             ctx.closePath();
             ctx.fill();
+          }
+        } else if (type === 'cipher') {
+          ctx.fillStyle = '#0a0a0a';
+          ctx.fillRect(0, 0, w, h);
+          for (let r = 18; r < Math.max(w, h) * 0.7; r += 16) {
+            ctx.strokeStyle =
+              r % 32 === 0
+                ? 'rgba(255,255,255,0.28)'
+                : 'rgba(255,255,255,0.09)';
+            ctx.lineWidth = r % 32 === 0 ? 1.3 : 0.8;
+            ctx.beginPath();
+            ctx.arc(
+              w * 0.5 + mx * 0.25,
+              h * 0.5 + my * 0.25,
+              r,
+              t * 0.005 + r,
+              t * 0.005 + r + Math.PI * 1.45,
+            );
+            ctx.stroke();
+          }
+        } else if (type === 'lattice') {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#1c1c1c');
+          bg.addColorStop(1, '#060606');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1;
+          for (let i = -w; i < w * 1.5; i += 24) {
+            ctx.beginPath();
+            ctx.moveTo(i + mx * 0.4, 0);
+            ctx.lineTo(i - h * 0.45, h);
+            ctx.stroke();
           }
         } else if (
           type === 'ripples' ||
