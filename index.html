@@ -1,791 +1,1584 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pratik Kumar — Backend Engineer</title>
-    <meta
-      name="description"
-      content="Backend engineer. Secure multi-tenant systems, Node.js, SQL. Learning AI engineering."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering by Pratik Kumar</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+
     <style>
-      :root,
-      :root[data-theme='light'] {
-        color-scheme: light;
-        --paper: #f4f1ea;
-        --ink: #14110d;
-        --ink-soft: #4a463f;
-        --ink-faint: #8a857b;
-        --line: #d9d3c6;
-        --accent: #2f5d3a;
-        --accent-soft: #e3ebe3;
-        --highlight: #f0d9b5;
-
-        --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-        --sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-        --pad: clamp(1.25rem, 4vw, 3rem);
-        --max: 68rem;
+      :root {
+        --bg: #000000;
+        --surface: #0a0a0a;
+        --text: #f3f3f3;
+        --muted: #9e9e9e;
+        --hairline: rgba(255, 255, 255, 0.16);
       }
 
-      :root[data-theme='dark'] {
-        color-scheme: dark;
-        --paper: #14120e;
-        --ink: #f1ece1;
-        --ink-soft: #b5ad9f;
-        --ink-faint: #7a7365;
-        --line: #2b2720;
-        --accent: #a9cfa4;
-        --accent-soft: #1f2a1f;
-        --highlight: #3a2e1a;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
 
       html {
-        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+        background: var(--bg);
       }
 
       body {
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 1rem;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-weight: 300;
+        font-size: 13.5px;
         line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
         overflow-x: hidden;
-        transition:
-          background-color 200ms ease,
-          color 200ms ease;
+        -webkit-font-smoothing: antialiased;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: 'Bodoni Moda', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        color: #ffffff;
       }
 
       ::selection {
-        background: var(--accent);
-        color: var(--paper);
+        background: #ffffff;
+        color: #000000;
       }
 
-      a {
-        color: inherit;
-        text-decoration: none;
+      ::-webkit-scrollbar {
+        width: 5px;
       }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
+      ::-webkit-scrollbar-track {
+        background: #000;
       }
-
-      .skip {
-        position: absolute;
-        left: -9999px;
-        top: 0;
-        background: var(--ink);
-        color: var(--paper);
-        padding: 0.75rem 1rem;
-        z-index: 10;
-      }
-      .skip:focus {
-        left: 0;
+      ::-webkit-scrollbar-thumb {
+        background: #333;
       }
 
-      .wrap {
-        max-width: var(--max);
+      .page {
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 0 var(--pad);
+        padding: 46px 36px 90px;
       }
 
-      .topbar {
+      /* Subtle floating index pill */
+      .quick-nav {
+        position: fixed;
+        bottom: 24px;
+        right: 28px;
+        z-index: 60;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.5rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: 1.125rem;
-        letter-spacing: -0.01em;
-      }
-      .topbar-right {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        font-size: 0.875rem;
-        color: var(--ink-soft);
-      }
-      .topbar-right a:hover {
-        color: var(--accent);
+        gap: 8px;
       }
 
-      .toggle {
-        background: none;
-        border: 1px solid var(--line);
+      .mono-pill-btn {
+        background: rgba(10, 10, 10, 0.86);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--hairline);
+        color: var(--text);
+        padding: 8px 16px;
         border-radius: 999px;
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         cursor: pointer;
-        color: var(--ink-soft);
         transition:
-          border-color 150ms ease,
-          color 150ms ease,
-          background-color 150ms ease;
-      }
-      .toggle:hover {
-        border-color: var(--ink-faint);
-        color: var(--ink);
-      }
-      .toggle svg {
-        width: 16px;
-        height: 16px;
+          background 0.25s,
+          color 0.25s,
+          border-color 0.25s;
       }
 
-      [data-theme='light'] .icon-sun {
-        display: none;
-      }
-      [data-theme='dark'] .icon-moon {
-        display: none;
+      .mono-pill-btn:hover {
+        background: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
       }
 
-      .hero {
-        padding: clamp(3rem, 10vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
+      /* Shared organic shapes matching reference */
+      .frame {
+        position: relative;
+        overflow: hidden;
+        background: #0d0d0d;
+        display: block;
+      }
+
+      .frame canvas,
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition:
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.5s ease;
+      }
+
+      .shape-oval-h {
+        border-radius: 50%;
+      }
+      .shape-oval-v {
+        border-radius: 50%;
+      }
+      .shape-squircle {
+        border-radius: 42% 46% 44% 40% / 44% 40% 46% 42%;
+      }
+      .shape-pill {
+        border-radius: 999px;
+      }
+      .shape-circle {
+        border-radius: 50%;
+      }
+      .shape-rect {
+        border-radius: 0;
+      }
+
+      /* =========================================
+       BAND 1: HERO
+    ========================================= */
+      .hero-top {
         display: grid;
-        gap: 2rem;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+        gap: 32px;
+        margin-bottom: 58px;
       }
 
-      .hero-eyebrow {
-        font-size: 0.8125rem;
+      .hero-title {
+        font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+        line-height: 1.1;
+      }
+
+      .hero-meta-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        padding-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .hero-meta-cols strong {
+        display: block;
+        color: var(--text);
+        font-weight: 400;
+      }
+
+      .hero-gallery {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 64px;
+        align-items: center;
+        margin-bottom: 130px;
+      }
+
+      .hero-oval {
+        aspect-ratio: 16 / 10;
+      }
+      .hero-rect {
+        aspect-ratio: 4 / 3;
+      }
+
+      /* =========================================
+       BAND 2: ABOUT ME (STATIC FITTED PORTRAIT)
+    ========================================= */
+      .about-band {
+        display: grid;
+        grid-template-columns: 0.75fr 1.1fr 0.95fr;
+        gap: 36px;
+        align-items: center;
+        margin-bottom: 130px;
+      }
+
+      .section-heading {
+        font-size: clamp(2rem, 3.4vw, 2.9rem);
+        line-height: 1.12;
+        align-self: start;
+        padding-top: 24px;
+      }
+
+      .portrait-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .portrait-oval {
+        width: 310px;
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 50%;
+        transform: rotate(-11deg);
+        overflow: hidden;
+        background: #0d0d0d;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .portrait-oval img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 28% 20%;
+        display: block;
+        transform: rotate(11deg) scale(1.16);
+        filter: grayscale(100%) contrast(1.06);
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .portrait-oval:hover img {
+        transform: rotate(11deg) scale(1.21);
+      }
+
+      .about-copy {
+        align-self: end;
+        padding-bottom: 14px;
+        color: #d6d6d6;
+        max-width: 310px;
+      }
+
+      .about-copy p + p {
+        margin-top: 16px;
+      }
+
+      /* =========================================
+       BAND 3: MY STYLE OF ENGINEERING
+    ========================================= */
+      .style-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: start;
+        margin-bottom: 44px;
+      }
+
+      .style-top-square {
+        width: 170px;
+        aspect-ratio: 1 / 1;
+      }
+
+      .style-bottom {
+        display: grid;
+        grid-template-columns: 0.95fr 0.95fr 1fr;
+        gap: 36px;
+        align-items: center;
+        margin-bottom: 135px;
+      }
+
+      .style-left-rect {
+        aspect-ratio: 16 / 10;
+        margin-left: -36px;
+      }
+
+      .style-squircle {
+        width: 100%;
+        max-width: 240px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+      }
+
+      .style-copy {
+        max-width: 270px;
+        color: #d6d6d6;
+      }
+
+      /* =========================================
+       BAND 4: SELECTED WORK 01 (EMPLOYEE PORTAL)
+    ========================================= */
+      .work1-top {
+        display: grid;
+        grid-template-columns: 0.85fr 1fr 0.7fr;
+        gap: 32px;
+        align-items: start;
+        margin-bottom: 54px;
+      }
+
+      .work-blurb {
+        color: #d6d6d6;
+        font-size: 13px;
+        padding-top: 26px;
+        max-width: 280px;
+      }
+
+      .work1-right-rect {
+        width: 190px;
+        aspect-ratio: 4 / 3;
+        justify-self: end;
+      }
+
+      .work1-bottom {
+        display: grid;
+        grid-template-columns: 0.45fr 1.55fr;
+        gap: 44px;
+        align-items: center;
+        margin-bottom: 135px;
+      }
+
+      .work1-left-crop {
+        aspect-ratio: 3 / 4;
+        margin-left: -36px;
+      }
+
+      .project-trigger {
+        position: relative;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition:
+          border-color 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .project-trigger:hover {
+        border-color: rgba(255, 255, 255, 0.65);
+      }
+
+      .project-trigger:hover canvas {
+        transform: scale(1.05);
+      }
+
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.56);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 28px;
+        transition: background 0.3s ease;
+      }
+
+      .project-trigger:hover .project-overlay {
+        background: rgba(0, 0, 0, 0.42);
+      }
+
+      .project-kicker {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .project-name {
+        font-family: 'Bodoni Moda', serif;
+        font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+        color: #fff;
+        margin-bottom: 8px;
+      }
+
+      .project-stack {
+        font-size: 12px;
+        color: #d4d4d4;
+        margin-bottom: 14px;
+        max-width: 400px;
+      }
+
+      .project-cta {
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: var(--ink-faint);
+        border-bottom: 1px solid #fff;
+        padding-bottom: 2px;
+      }
+
+      .work1-pill {
+        aspect-ratio: 16 / 7.2;
+        width: 100%;
+      }
+
+      /* =========================================
+       BAND 5: SELECTED WORK 02 (SCHOOL ERP)
+    ========================================= */
+      .work2-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: start;
+        margin-bottom: 135px;
+      }
+
+      .work2-left-stack {
         display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        gap: 80px;
+      }
+
+      .work2-swirl {
+        width: 100%;
+        max-width: 240px;
+        aspect-ratio: 1 / 1;
+        margin-left: -36px;
+      }
+
+      .work2-oval {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 3 / 4.2;
+        margin: 24px auto 0;
+      }
+
+      .work2-right {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .work2-reeds {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+      }
+
+      .work2-caption {
+        color: #d6d6d6;
+        font-size: 12.5px;
+        max-width: 240px;
+      }
+
+      /* =========================================
+       BAND 6: EDUCATION & SPECIALIZATION
+    ========================================= */
+      .credentials-band {
+        display: grid;
+        grid-template-columns: 1.5fr 0.7fr;
+        gap: 54px;
+        align-items: start;
+        margin-bottom: 140px;
+      }
+
+      .cred-table {
+        display: flex;
+        flex-direction: column;
+        gap: 54px;
+        padding-top: 20px;
+      }
+
+      .cred-row {
+        display: grid;
+        grid-template-columns: 0.65fr 1.35fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .cred-label {
+        font-family: 'Bodoni Moda', serif;
+        font-size: 1.45rem;
+        color: #ffffff;
+      }
+
+      .cred-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        color: #d6d6d6;
+        font-size: 13px;
+      }
+
+      .cred-list strong {
+        color: #ffffff;
+        font-weight: 500;
+        display: block;
+      }
+
+      .spec-bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: #d6d6d6;
+        font-size: 13px;
+      }
+
+      .spec-bullets li::before {
+        content: '• ';
+        color: #ffffff;
+        margin-right: 4px;
+      }
+
+      .cred-visuals {
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+        align-items: flex-end;
+      }
+
+      .cred-studio {
+        width: 100%;
+        max-width: 230px;
+        aspect-ratio: 4 / 5;
+      }
+
+      .cred-circle {
+        width: 100%;
+        max-width: 220px;
+        aspect-ratio: 1 / 1;
+      }
+
+      /* =========================================
+       BAND 7: WORK WITH ME
+    ========================================= */
+      .contact-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         align-items: center;
-        gap: 0.625rem;
+        gap: 40px;
+        margin-bottom: 48px;
       }
-      .hero-eyebrow::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        background: var(--accent);
+
+      .contact-pill {
+        width: 100%;
+        max-width: 280px;
+        aspect-ratio: 16 / 8.5;
+        justify-self: end;
+      }
+
+      .contact-bottom {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 56px;
+        align-items: end;
+      }
+
+      .contact-bridge {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
+        justify-self: center;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-bottom: 8px;
+      }
+
+      .contact-block-label {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .contact-block-val {
+        font-size: 13.5px;
+        color: #ffffff;
+        cursor: pointer;
+        display: inline-block;
+        transition: opacity 0.2s;
+      }
+
+      .contact-block-val:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+
+      .inquiry-link {
+        background: none;
+        border: none;
+        border-bottom: 1px solid #fff;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 0;
+        cursor: pointer;
+        width: fit-content;
+        margin-top: 4px;
+      }
+
+      .inquiry-link:hover {
+        opacity: 0.7;
+      }
+
+      /* =========================================
+       MONOCHROME EDITORIAL MODALS
+    ========================================= */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.86);
+        backdrop-filter: blur(8px);
+        z-index: 120;
+        display: none;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .modal-backdrop.open {
+        display: grid;
+      }
+
+      .modal-sheet {
+        background: #080808;
+        border: 1px solid var(--hairline);
+        max-width: 720px;
+        width: 100%;
+        max-height: 86vh;
+        overflow-y: auto;
+        padding: 42px;
+        position: relative;
+        animation: fadeIn 0.25s ease;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        background: none;
+        border: 1px solid var(--hairline);
+        color: #fff;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
+        cursor: pointer;
+        font-size: 14px;
       }
 
-      .hero h1 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: clamp(2.75rem, 9vw, 6rem);
-        line-height: 0.95;
-        letter-spacing: -0.035em;
-        max-width: 12ch;
-      }
-      .hero h1 em {
-        font-style: italic;
-        color: var(--accent);
+      .modal-close:hover {
+        background: #fff;
+        color: #000;
       }
 
-      .hero-lead {
-        font-size: clamp(1.0625rem, 2vw, 1.25rem);
-        color: var(--ink-soft);
-        max-width: 38rem;
-      }
-      .hero-lead strong {
-        color: var(--ink);
-        font-weight: 500;
+      .modal-features {
+        margin: 16px 0 24px 18px;
+        color: #cfcfcf;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 13.5px;
       }
 
-      .hero-meta {
+      .modal-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem 1.5rem;
-        font-size: 0.875rem;
-        color: var(--ink-faint);
-        padding-top: 1rem;
-        border-top: 1px solid var(--line);
-      }
-      .hero-meta a {
-        border-bottom: 1px solid transparent;
-        padding-bottom: 1px;
-        transition:
-          color 150ms ease,
-          border-color 150ms ease;
-      }
-      .hero-meta a:hover {
-        color: var(--accent);
-        border-color: var(--accent);
+        gap: 8px;
+        margin: 14px 0 20px;
       }
 
-      .section {
-        padding: clamp(3rem, 7vw, 5rem) 0;
-        border-top: 1px solid var(--line);
+      .modal-tag {
+        border: 1px solid var(--hairline);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        color: #e5e5e5;
       }
 
-      .section-head {
+      .mono-form {
         display: flex;
-        align-items: baseline;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .mono-form input,
+      .mono-form textarea {
+        background: #000;
+        border: 1px solid var(--hairline);
+        color: #fff;
+        padding: 12px 14px;
+        font-family: inherit;
+        font-size: 13.5px;
+      }
+
+      .mono-form input:focus,
+      .mono-form textarea:focus {
+        outline: none;
+        border-color: #fff;
+      }
+
+      .index-links {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .index-item {
+        display: flex;
         justify-content: space-between;
-        margin-bottom: 2.5rem;
-        gap: 1rem;
-      }
-
-      .section-head h2 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        letter-spacing: -0.025em;
-        font-style: italic;
-      }
-      .section-head .count {
-        font-size: 0.8125rem;
-        color: var(--ink-faint);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .work {
-        display: grid;
-        gap: 3rem;
-      }
-
-      .project {
-        display: grid;
-        gap: 1.25rem;
-      }
-      @media (min-width: 52rem) {
-        .project {
-          grid-template-columns: 5rem 1fr;
-          gap: 2rem;
-          align-items: start;
-        }
-      }
-
-      .project-num {
-        font-family: var(--serif);
-        font-style: italic;
-        font-size: 2.5rem;
-        line-height: 1;
-        color: var(--ink-faint);
-        letter-spacing: -0.03em;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .project-body {
-        min-width: 0;
-      }
-
-      .project-body h3 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: clamp(1.375rem, 3vw, 1.75rem);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.5rem;
-      }
-
-      .project-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.375rem 0.875rem;
-        font-size: 0.75rem;
-        color: var(--ink-faint);
-        margin-bottom: 1rem;
-      }
-      .project-tags span {
-        display: inline-flex;
         align-items: center;
-        gap: 0.375rem;
-      }
-      .project-tags span::before {
-        content: '';
-        width: 4px;
-        height: 4px;
-        background: var(--accent);
-        border-radius: 50%;
-      }
-
-      .project p {
-        color: var(--ink-soft);
-        max-width: 46rem;
-        margin-bottom: 0.875rem;
-      }
-      .project p:last-child {
-        margin-bottom: 0;
-      }
-      .project p strong {
-        color: var(--ink);
-        font-weight: 500;
-        background: linear-gradient(transparent 62%, var(--highlight) 62%);
-        padding: 0 0.125rem;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--hairline);
+        color: #fff;
+        text-decoration: none;
+        font-family: 'Bodoni Moda', serif;
+        font-size: 1.35rem;
+        cursor: pointer;
+        background: none;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        text-align: left;
+        width: 100%;
       }
 
-      .timeline {
-        display: grid;
-        gap: 2rem;
-      }
-
-      .tl-item {
-        display: grid;
-        gap: 0.5rem;
-      }
-      @media (min-width: 40rem) {
-        .tl-item {
-          grid-template-columns: 9rem 1fr;
-          gap: 2rem;
-          align-items: baseline;
-        }
-      }
-
-      .tl-when {
-        font-size: 0.8125rem;
-        color: var(--ink-faint);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .tl-what h3 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: 1.125rem;
-        letter-spacing: -0.01em;
-        margin-bottom: 0.125rem;
-      }
-      .tl-what .org {
-        font-size: 0.875rem;
-        color: var(--ink-soft);
-        margin-bottom: 0.75rem;
-      }
-      .tl-what p {
-        font-size: 0.9375rem;
-        color: var(--ink-soft);
-        max-width: 42rem;
-      }
-
-      .skills {
-        display: grid;
-        gap: 1rem;
-      }
-      @media (min-width: 40rem) {
-        .skills {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 1.5rem 3rem;
-        }
-      }
-      .skill {
-        display: grid;
-        gap: 0.375rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid var(--line);
-      }
-      .skill dt {
-        font-family: var(--serif);
-        font-style: italic;
-        font-size: 0.9375rem;
-        color: var(--ink-faint);
-      }
-      .skill dd {
-        font-size: 0.9375rem;
-        color: var(--ink);
-        line-height: 1.6;
-      }
-
-      .contact {
-        display: grid;
-        gap: 1.5rem;
-      }
-      .contact h2 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-style: italic;
-        font-size: clamp(1.75rem, 5vw, 2.75rem);
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        max-width: 20ch;
-      }
-      .contact-links {
-        display: grid;
-        gap: 0.75rem;
-        font-size: 0.9375rem;
-      }
-      @media (min-width: 40rem) {
-        .contact {
-          grid-template-columns: 1fr 1fr;
-          gap: 3rem;
-          align-items: start;
-        }
-      }
-      .contact-links a {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-        padding: 0.875rem 0;
-        border-bottom: 1px solid var(--line);
-        color: var(--ink-soft);
-        transition:
-          color 150ms ease,
-          border-color 150ms ease;
-      }
-      .contact-links a:hover {
-        color: var(--accent);
-        border-color: var(--accent);
-      }
-      .contact-links .label {
-        font-size: 0.75rem;
-        color: var(--ink-faint);
-        letter-spacing: 0.06em;
+      .index-item span {
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.1em;
         text-transform: uppercase;
       }
-      .contact-links .value {
+
+      .index-item:hover {
+        opacity: 0.65;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 32px;
+        background: #ffffff;
+        color: #000000;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 12px;
         font-weight: 500;
-        color: var(--ink);
+        z-index: 200;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: all 0.25s ease;
       }
 
-      footer {
-        padding: 2rem 0 3rem;
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
-        font-size: 0.75rem;
-        color: var(--ink-faint);
-        border-top: 1px solid var(--line);
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
       }
 
-      @media print {
-        .topbar-right,
-        .toggle,
-        .skip {
-          display: none;
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
         }
-        body {
-          background: #fff;
-          color: #000;
-          font-size: 10.5pt;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
-        .section {
-          page-break-inside: avoid;
+      }
+
+      @media (max-width: 860px) {
+        .hero-top,
+        .hero-gallery,
+        .about-band,
+        .style-bottom,
+        .work1-top,
+        .work1-bottom,
+        .work2-grid,
+        .credentials-band,
+        .cred-row,
+        .contact-top,
+        .contact-bottom {
+          grid-template-columns: 1fr;
         }
-        .hero-meta {
-          display: block;
+
+        .style-left-rect,
+        .work1-left-crop,
+        .work2-swirl {
+          margin-left: 0;
         }
-        .hero-meta > * {
-          display: block;
-          margin-bottom: 0.25rem;
+
+        .work1-right-rect,
+        .contact-pill,
+        .cred-visuals {
+          justify-self: start;
+          align-items: flex-start;
+        }
+
+        .portrait-oval {
+          width: 260px;
         }
       }
     </style>
-    <!-- Set theme before paint to avoid flash -->
-    <script>
-      (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem('theme');
-        } catch (e) {}
-        var theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
   </head>
   <body>
-    <a href="#main" class="skip">Skip to content</a>
-
-    <div class="wrap">
-      <header class="topbar">
-        <div class="brand">Pratik Kumar</div>
-        <div class="topbar-right">
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-          <button
-            class="toggle"
-            id="themeToggle"
-            type="button"
-            aria-label="Toggle dark mode"
-          >
-            <svg
-              class="icon-moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-            <svg
-              class="icon-sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-              />
-            </svg>
-          </button>
-        </div>
-      </header>
-
-      <main id="main">
-        <section class="hero">
-          <p class="hero-eyebrow">Backend engineer · Howrah, India</p>
-          <h1>I build systems that <em>don't</em> fall over.</h1>
-          <p class="hero-lead">
-            Most of my work is
-            <strong
-              >multi-tenant backends, encrypted data, and access control</strong
-            >
-            — the kind of code that has to be right, because the alternative is
-            expensive. Currently learning AI engineering with Python and
-            FastAPI.
-          </p>
-          <div class="hero-meta">
-            <a href="mailto:pratikumar56@gmail.com">pratikumar56@gmail.com</a>
-            <a href="tel:+918420149924">+91 84201 49924</a>
-            <a
-              href="https://github.com/pratik-parascout"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub ↗</a
-            >
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn ↗</a
-            >
-          </div>
-        </section>
-
-        <section class="section" id="work">
-          <div class="section-head">
-            <h2>Selected work</h2>
-            <span class="count">Three of several</span>
-          </div>
-
-          <div class="work">
-            <article class="project">
-              <div class="project-num">01</div>
-              <div class="project-body">
-                <h3>Secure Question Paper Delivery</h3>
-                <div class="project-tags">
-                  <span>Node.js</span><span>SQL Server</span
-                  ><span>Cryptography</span>
-                </div>
-                <p>
-                  Exam papers travel encrypted end-to-end and can only be opened
-                  on exam day, by the right two people, on the right device.
-                  <strong>The encryption was the easy part</strong> — the real
-                  work was the authorization ceremony and a tamper-evident audit
-                  trail that holds up under scrutiny.
-                </p>
-                <p>
-                  AES-256-GCM for payloads, RSA-4096-OAEP for key wrapping, ECDH
-                  for session keys, HMAC-SHA256 hash chains for the audit log.
-                  48 tests covering encryption, authorization, and device
-                  binding.
-                </p>
-              </div>
-            </article>
-
-            <article class="project">
-              <div class="project-num">02</div>
-              <div class="project-body">
-                <h3>Enterprise Biometric Attendance</h3>
-                <div class="project-tags">
-                  <span>Node.js</span><span>React 19</span
-                  ><span>Multi-tenant</span>
-                </div>
-                <p>
-                  Attendance for multiple universities sharing one runtime,
-                  <strong>each with its own database</strong>. The hard problems
-                  were tenant isolation at the schema level and reconciling
-                  biometric device data against authoritative student records.
-                </p>
-                <p>
-                  Runtime tenant resolution, rotating refresh tokens, RBAC on
-                  every mutation, bulk CSV/Excel imports with rollback, and a
-                  React frontend built from configuration rather than one-off
-                  screens.
-                </p>
-              </div>
-            </article>
-
-            <article class="project">
-              <div class="project-num">03</div>
-              <div class="project-body">
-                <h3>School ERP — Fee Management</h3>
-                <div class="project-tags">
-                  <span>Node.js</span><span>Knex.js</span><span>Finance</span>
-                </div>
-                <p>
-                  Installment ledgers, late-fee automation, concessions,
-                  waivers, and audit-grade reporting across tenant databases.
-                  <strong
-                    >The requirement was simple: get the money right.</strong
-                  >
-                  Everything else followed from that.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="experience">
-          <div class="section-head">
-            <h2>Experience</h2>
-          </div>
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-when">Nov 2025 — Present</div>
-              <div class="tl-what">
-                <h3>Assistant Software Developer</h3>
-                <div class="org">Technotouch Solutions · Lucknow</div>
-                <p>
-                  Backend services, database architecture, and application
-                  security across employee management and school ERP products.
-                  Full-stack delivery from schema through to the React interface
-                  on top.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="education">
-          <div class="section-head">
-            <h2>Education</h2>
-          </div>
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-when">2019 — 2023</div>
-              <div class="tl-what">
-                <h3>B.Tech, Computer Science</h3>
-                <div class="org">
-                  Dr. A.P.J. Abdul Kalam Technical University · Lucknow
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="skills">
-          <div class="section-head">
-            <h2>Toolkit</h2>
-          </div>
-          <dl class="skills">
-            <div class="skill">
-              <dt>Languages</dt>
-              <dd>JavaScript, TypeScript, Python, C++, SQL</dd>
-            </div>
-            <div class="skill">
-              <dt>Backend</dt>
-              <dd>Node.js, Express, FastAPI, REST, Sequelize, Knex</dd>
-            </div>
-            <div class="skill">
-              <dt>Frontend</dt>
-              <dd>React, Vite, Tailwind CSS</dd>
-            </div>
-            <div class="skill">
-              <dt>Databases</dt>
-              <dd>SQL Server, MySQL, MongoDB</dd>
-            </div>
-            <div class="skill">
-              <dt>Security</dt>
-              <dd>
-                JWT, RBAC, multi-tenancy, AES-256-GCM, RSA-OAEP, ECDH, HMAC
-              </dd>
-            </div>
-            <div class="skill">
-              <dt>Tools</dt>
-              <dd>Git, AWS, Nginx, Jenkins, Swagger/OpenAPI, Jest</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="section contact" id="contact">
-          <h2>Email is the fastest way to reach me.</h2>
-          <div class="contact-links">
-            <a href="mailto:pratikumar56@gmail.com">
-              <span class="label">Email</span>
-              <span class="value">pratikumar56@gmail.com</span>
-            </a>
-            <a href="tel:+918420149924">
-              <span class="label">Phone</span>
-              <span class="value">+91 84201 49924</span>
-            </a>
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="label">GitHub</span>
-              <span class="value">View code ↗</span>
-            </a>
-            <a
-              href="www.linkedin.com/in/prat1kumar"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="label">LinkedIn</span>
-              <span class="value">Connect ↗</span>
-            </a>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <span>Pratik Kumar · Howrah, India</span>
-        <span>Last updated 2026</span>
-      </footer>
+    <!-- Floating Quick Index -->
+    <div class="quick-nav">
+      <button class="mono-pill-btn" id="open-index-btn">Index (Ctrl+K)</button>
     </div>
 
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var toggle = document.getElementById('themeToggle');
+    <main class="page">
+      <!-- BAND 1: HERO -->
+      <section id="top">
+        <div class="hero-top">
+          <h1 class="hero-title">
+            Engineering by<br />
+            Pratik Kumar
+          </h1>
 
-        toggle.addEventListener('click', function () {
-          var next =
-            root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {}
+          <div class="hero-meta-cols">
+            <div>
+              <strong>Assistant Software Developer</strong>
+              Technotouch Solutions Pvt. Ltd.
+            </div>
+            <div>
+              <strong>Full-Stack Systems</strong>
+              Howrah &amp; Lucknow, India
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-gallery">
+          <div class="frame shape-oval-h hero-oval">
+            <canvas class="mono-art" data-art="waves"></canvas>
+          </div>
+          <div class="frame shape-rect hero-rect">
+            <canvas class="mono-art" data-art="ridges"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 2: ABOUT ME (STATIC FITTED PORTRAIT) -->
+      <section id="about" class="about-band reveal">
+        <h2 class="section-heading">About Me</h2>
+
+        <div class="portrait-wrap">
+          <div class="portrait-oval">
+            <img src="pratik.png" alt="Pratik Kumar" />
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            My journey into software engineering began with foundational
+            computer science and evolved into building resilient, full-stack web
+            architectures.
+          </p>
+          <p>
+            Currently working as an Assistant Software Developer at Technotouch
+            Solutions Pvt. Ltd., engineering enterprise portals and multi-tenant
+            ERP systems.
+          </p>
+        </div>
+      </section>
+
+      <!-- BAND 3: MY STYLE OF ENGINEERING -->
+      <section id="style" class="reveal">
+        <div class="style-top">
+          <h2 class="section-heading">
+            My Style of<br />
+            Engineering
+          </h2>
+          <div class="frame shape-rect style-top-square">
+            <canvas class="mono-art" data-art="foam"></canvas>
+          </div>
+        </div>
+
+        <div class="style-bottom">
+          <div class="frame shape-rect style-left-rect">
+            <canvas class="mono-art" data-art="macro"></canvas>
+          </div>
+
+          <div class="frame shape-squircle style-squircle">
+            <canvas class="mono-art" data-art="mist"></canvas>
+          </div>
+
+          <div class="style-copy">
+            <p>
+              I approach architecture from the database index upward—combining
+              clean Node.js APIs, normalized MSSQL schemas, automated audit
+              engines, and responsive React interfaces.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 4: SELECTED WORK 01 (EMPLOYEE PORTAL) -->
+      <section id="work-1" class="reveal">
+        <div class="work1-top">
+          <h2 class="section-heading">
+            Selected<br />
+            Work
+          </h2>
+
+          <p class="work-blurb">
+            A full-stack workforce platform unifying biometric attendance
+            tracking, leave approvals, automated email workflows, and
+            JWT-hardened security.
+          </p>
+
+          <div class="frame shape-rect work1-right-rect">
+            <canvas class="mono-art" data-art="bloom"></canvas>
+          </div>
+        </div>
+
+        <div class="work1-bottom">
+          <div class="frame shape-rect work1-left-crop">
+            <canvas class="mono-art" data-art="shore"></canvas>
+          </div>
+
+          <div
+            class="frame shape-pill work1-pill project-trigger"
+            onclick="openProject('employee')"
+          >
+            <canvas class="mono-art" data-art="ripples"></canvas>
+            <div class="project-overlay">
+              <span class="project-kicker"
+                >Project 01 // Full-Stack Web Application</span
+              >
+              <h3 class="project-name">Employee Portal</h3>
+              <p class="project-stack">
+                Node.js • Express.js • Sequelize ORM • MSSQL • React • Vite
+              </p>
+              <span class="project-cta"
+                >Inspect Architecture &amp; Features ↗</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 5: SELECTED WORK 02 (SCHOOL ERP) -->
+      <section id="work-2" class="reveal">
+        <div class="work2-grid">
+          <div class="work2-left-stack">
+            <h2 class="section-heading">
+              Selected<br />
+              Work
+            </h2>
+
+            <div class="frame shape-rect work2-swirl">
+              <canvas class="mono-art" data-art="swirl"></canvas>
+            </div>
+          </div>
+
+          <div
+            class="frame shape-oval-v work2-oval project-trigger"
+            onclick="openProject('erp')"
+          >
+            <canvas class="mono-art" data-art="sea"></canvas>
+            <div class="project-overlay">
+              <span class="project-kicker">Project 02 // Multi-Tenant ERP</span>
+              <h3 class="project-name">School ERP System</h3>
+              <p class="project-stack">
+                Node.js • Knex.js • MSSQL • Jest • React • Vite
+              </p>
+              <span class="project-cta"
+                >Inspect Architecture &amp; Features ↗</span
+              >
+            </div>
+          </div>
+
+          <div class="work2-right">
+            <div class="frame shape-rect work2-reeds">
+              <canvas class="mono-art" data-art="reeds"></canvas>
+            </div>
+
+            <p class="work2-caption">
+              Multi-tenant database provisioning, temporal concession audits,
+              receipt rollbacks, and Jest CI/CD verification.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 6: EDUCATION & SPECIALIZATION -->
+      <section id="credentials" class="credentials-band reveal">
+        <div class="cred-table">
+          <div class="cred-row">
+            <div class="cred-label">Education</div>
+            <div class="cred-list">
+              <div>
+                <strong>B.Tech, Computer Science &amp; Engineering</strong>
+                2019–2023, Dr. A.P.J. Abdul Kalam Technical University, Lucknow
+                (GPA: 7.38)
+              </div>
+              <div>
+                <strong>Higher Secondary &amp; Secondary</strong>
+                2019, Salkia Vikram Vidyalaya, Howrah (GPA: 8.0)<br />
+                2017, Shree Jain Vidyalaya, Kolkata (GPA: 7.31)
+              </div>
+              <div>
+                <strong>Certifications</strong>
+                Computer System Security — IIT Kanpur (Mar 2021)<br />
+                Web Development (Jul 2023)
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-row">
+            <div class="cred-label">Specialization</div>
+            <ul class="spec-bullets">
+              <li>
+                Languages: C++, JavaScript, Python, TypeScript, MySQL, HTML,
+                CSS, Bootstrap
+              </li>
+              <li>
+                Backend &amp; DB: Node.js, Express.js, Sequelize ORM, Knex.js,
+                MSSQL, MongoDB, Jest
+              </li>
+              <li>Frontend Systems: React, Vite, Tailwind CSS</li>
+              <li>Cloud &amp; DevOps: AWS, Nginx, Jenkins, GitHub, VS Code</li>
+              <li>Spoken Languages: English, Hindi</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cred-visuals">
+          <div class="frame shape-rect cred-studio">
+            <canvas class="mono-art" data-art="studio"></canvas>
+          </div>
+          <div class="frame shape-circle cred-circle">
+            <canvas class="mono-art" data-art="stone"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 7: WORK WITH ME -->
+      <section id="contact" class="reveal">
+        <div class="contact-top">
+          <h2 class="section-heading">
+            Work<br />
+            with Me
+          </h2>
+
+          <div class="frame shape-pill contact-pill">
+            <canvas class="mono-art" data-art="obsidian"></canvas>
+          </div>
+        </div>
+
+        <div class="contact-bottom">
+          <div class="frame shape-rect contact-bridge">
+            <canvas class="mono-art" data-art="bridge"></canvas>
+          </div>
+
+          <div class="contact-details">
+            <div>
+              <div class="contact-block-label">Location</div>
+              <div
+                class="contact-block-val"
+                style="cursor: default; text-decoration: none"
+              >
+                Howrah / Lucknow<br />
+                India
+              </div>
+            </div>
+
+            <div>
+              <div class="contact-block-label">Email</div>
+              <div
+                class="contact-block-val"
+                onclick="copyValue('pratikumar56@gmail.com', 'Email')"
+              >
+                pratikumar56@gmail.com
+              </div>
+            </div>
+
+            <div>
+              <div class="contact-block-label">Phone</div>
+              <div
+                class="contact-block-val"
+                onclick="copyValue('8420149924', 'Phone')"
+              >
+                +91 8420149924
+              </div>
+            </div>
+
+            <button class="inquiry-link" id="open-inquiry-btn">
+              Send an Inquiry ↗
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PROJECT DOSSIER MODAL -->
+    <div class="modal-backdrop" id="project-modal">
+      <div class="modal-sheet">
+        <button class="modal-close" id="project-modal-close">✕</button>
+        <div class="project-kicker" id="pm-kicker"></div>
+        <h2 id="pm-title" style="font-size: 2rem; margin-bottom: 8px"></h2>
+        <div class="modal-tags" id="pm-tags"></div>
+        <div
+          style="
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 18px;
+          "
+        >
+          Key Features
+        </div>
+        <ul class="modal-features" id="pm-features"></ul>
+        <div
+          style="
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+          "
+        >
+          Contributions
+        </div>
+        <p
+          id="pm-contrib"
+          style="color: #ffffff; margin-top: 8px; font-size: 13.5px"
+        ></p>
+      </div>
+    </div>
+
+    <!-- INQUIRY MODAL -->
+    <div class="modal-backdrop" id="inquiry-modal">
+      <div class="modal-sheet" style="max-width: 520px">
+        <button class="modal-close" id="inquiry-modal-close">✕</button>
+        <div class="project-kicker">Direct Correspondence</div>
+        <h2 style="font-size: 1.9rem">Work with Me</h2>
+        <form class="mono-form" id="inquiry-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea
+            rows="4"
+            placeholder="Project scope or message..."
+            required
+          ></textarea>
+          <button
+            type="submit"
+            class="mono-pill-btn"
+            style="width: fit-content; padding: 10px 22px"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- QUICK INDEX MODAL (Ctrl + K) -->
+    <div class="modal-backdrop" id="index-modal">
+      <div class="modal-sheet" style="max-width: 520px">
+        <button class="modal-close" id="index-modal-close">✕</button>
+        <div class="project-kicker">Portfolio Index</div>
+        <h2 style="font-size: 1.85rem">Navigate</h2>
+        <div class="index-links">
+          <a href="#about" class="index-item" onclick="closeModals()"
+            >About Me <span>01</span></a
+          >
+          <a href="#style" class="index-item" onclick="closeModals()"
+            >Style of Engineering <span>02</span></a
+          >
+          <button
+            class="index-item"
+            onclick="
+              closeModals();
+              openProject('employee');
+            "
+          >
+            Employee Portal <span>Project 01 ↗</span>
+          </button>
+          <button
+            class="index-item"
+            onclick="
+              closeModals();
+              openProject('erp');
+            "
+          >
+            School ERP System <span>Project 02 ↗</span>
+          </button>
+          <a href="#credentials" class="index-item" onclick="closeModals()"
+            >Education &amp; Specialization <span>03</span></a
+          >
+          <a href="#contact" class="index-item" onclick="closeModals()"
+            >Work with Me <span>04</span></a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* =========================================
+       1. PROJECT DATA & MODALS
+    ========================================= */
+      const projects = {
+        employee: {
+          kicker: 'Technotouch Solutions Pvt. Ltd. // Selected Work 01',
+          title: 'Employee Portal — Full-Stack Web Application',
+          tags: [
+            'Node.js',
+            'Express.js',
+            'Sequelize ORM',
+            'MSSQL',
+            'React',
+            'Vite',
+            'JavaScript',
+            'HTML',
+            'CSS',
+          ],
+          features: [
+            'Comprehensive employee management system with registration, profile updates, document uploads, and biometric insights.',
+            'Attendance tracking with real-time monitoring, correction requests, half-day approvals, and automated recomputation.',
+            'Leave management including request submissions, approval workflows, holiday tracking, and action logging.',
+            'Admin dashboard for employee oversight, attendance management, email settings, and system administration.',
+            'Automated email notifications for birthdays, password resets, feedback, and administrative actions.',
+            'Location services with pincode-based lookup, district/state mapping, and address validation.',
+            'Security implementation including JWT authentication, rate limiting, password reset functionality, and data validation.',
+            'Database architecture with migrations, seeders, and performance indexes for efficient data handling.',
+          ],
+          contrib:
+            'Designed and developed backend REST APIs, integrated frontend components using React, implemented database models and associations, and ensured application security and scalability.',
+        },
+        erp: {
+          kicker: 'Technotouch Solutions Pvt. Ltd. // Selected Work 02',
+          title: 'School ERP System — Full-Stack Web Application',
+          tags: [
+            'Node.js',
+            'Express.js',
+            'Knex.js',
+            'MSSQL',
+            'Jest',
+            'Vite',
+            'React',
+            'JavaScript',
+            'HTML',
+            'CSS',
+          ],
+          features: [
+            'Comprehensive fee management module with installment-based ledgers, late fine calculations, and waiver processing.',
+            'Multi-tenant architecture supporting multiple school databases with provisioning and soft delete capabilities.',
+            'Temporal audit system for concessions, violations detection, and repair scripts to maintain data integrity.',
+            'Receipt auditing and rollback mechanisms with automated fixes for duplicate reversals and adjustments.',
+            'Ledger UI and reporting with phase-wise integrations, including executive summaries and migration checklists.',
+            'Automated jobs for daily late fees, concession applications, and student fee item regenerations.',
+            'Admin tools for school management, including password re-encryption, department migrations, and seed data handling.',
+            'Testing suite with Jest for unit tests, integration tests, and CI/CD pipeline support.',
+          ],
+          contrib:
+            'Designed and developed backend services for fee snapshots and ledger building, implemented database migrations and audit scripts, integrated frontend components with Vite and React, ensured multi-tenant data security, and optimized performance through query normalization and indexing.',
+        },
+      };
+
+      const projectModal = document.getElementById('project-modal');
+      const inquiryModal = document.getElementById('inquiry-modal');
+      const indexModal = document.getElementById('index-modal');
+
+      function closeModals() {
+        projectModal.classList.remove('open');
+        inquiryModal.classList.remove('open');
+        indexModal.classList.remove('open');
+      }
+
+      function openProject(key) {
+        const p = projects[key];
+        if (!p) return;
+        document.getElementById('pm-kicker').textContent = p.kicker;
+        document.getElementById('pm-title').textContent = p.title;
+        document.getElementById('pm-tags').innerHTML = p.tags
+          .map((t) => `<span class="modal-tag">${t}</span>`)
+          .join('');
+        document.getElementById('pm-features').innerHTML = p.features
+          .map((f) => `<li>${f}</li>`)
+          .join('');
+        document.getElementById('pm-contrib').textContent = p.contrib;
+        projectModal.classList.add('open');
+      }
+
+      document
+        .getElementById('project-modal-close')
+        .addEventListener('click', closeModals);
+      document
+        .getElementById('inquiry-modal-close')
+        .addEventListener('click', closeModals);
+      document
+        .getElementById('index-modal-close')
+        .addEventListener('click', closeModals);
+      document
+        .getElementById('open-inquiry-btn')
+        .addEventListener('click', () => inquiryModal.classList.add('open'));
+      document
+        .getElementById('open-index-btn')
+        .addEventListener('click', () => indexModal.classList.add('open'));
+
+      [projectModal, inquiryModal, indexModal].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeModals();
         });
-      })();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          indexModal.classList.contains('open')
+            ? closeModals()
+            : indexModal.classList.add('open');
+        } else if (e.key === 'Escape') {
+          closeModals();
+        }
+      });
+
+      document
+        .getElementById('inquiry-form')
+        .addEventListener('submit', (e) => {
+          e.preventDefault();
+          e.target.reset();
+          closeModals();
+          showToast('Inquiry recorded');
+        });
+
+      /* =========================================
+       2. COPY & TOAST
+    ========================================= */
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window._t);
+        window._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function copyValue(val, label) {
+        navigator.clipboard
+          .writeText(val)
+          .then(() => showToast(`${label} copied to clipboard`));
+      }
+
+      /* =========================================
+       3. PROCEDURAL B&W FINE-ART MONOCHROME TEXTURES
+    ========================================= */
+      const mouse = { x: 0.5, y: 0.5 };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX / window.innerWidth;
+        mouse.y = e.clientY / window.innerHeight;
+      });
+
+      function drawMonoArt(canvas, type, t) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const mx = (mouse.x - 0.5) * 14;
+        const my = (mouse.y - 0.5) * 10;
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (type === 'waves') {
+          const sky = ctx.createLinearGradient(0, 0, 0, h * 0.6);
+          sky.addColorStop(0, '#ececec');
+          sky.addColorStop(1, '#a8a8a8');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h * 0.6);
+
+          ctx.fillStyle = '#181818';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.58);
+          ctx.lineTo(w * 0.15, h * 0.25);
+          ctx.lineTo(w * 0.48, h * 0.14);
+          ctx.lineTo(w * 0.85, h * 0.48);
+          ctx.lineTo(w, h * 0.58);
+          ctx.closePath();
+          ctx.fill();
+
+          const sea = ctx.createLinearGradient(0, h * 0.56, 0, h);
+          sea.addColorStop(0, '#242424');
+          sea.addColorStop(1, '#070707');
+          ctx.fillStyle = sea;
+          ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+          for (let i = 0; i < 8; i++) {
+            ctx.lineWidth = 1.5 - i * 0.12;
+            ctx.beginPath();
+            const yBase = h * 0.61 + i * 11;
+            for (let x = 0; x <= w; x += 12) {
+              const y =
+                yBase + Math.sin(x * 0.03 + t * 0.02 + i) * 3 + my * 0.15;
+              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        } else if (type === 'ridges') {
+          ctx.fillStyle = '#1a1a1a';
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 14; i++) {
+            const shade = 25 + i * 11;
+            ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            for (let x = 0; x <= w; x += 14) {
+              const y =
+                h * (0.14 + i * 0.062) +
+                Math.sin(x * 0.025 + i * 1.3 + mx * 0.03) * 26 +
+                Math.cos(x * 0.06 - i) * 10;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (type === 'mist') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#f0f0f0');
+          g.addColorStop(0.55, '#b5b5b5');
+          g.addColorStop(1, '#121212');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#161616';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.45);
+          ctx.quadraticCurveTo(w * 0.5, h * 0.65, w, h * 0.85);
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          for (let i = 0; i < 45; i++) {
+            const px = (i / 45) * w;
+            const py = h * 0.45 + (i / 45) * h * 0.4;
+            ctx.fillStyle = i % 2 ? '#0d0d0d' : '#222';
+            ctx.beginPath();
+            ctx.moveTo(px, py - 24);
+            ctx.lineTo(px - 8, py + 12);
+            ctx.lineTo(px + 8, py + 12);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (
+          type === 'ripples' ||
+          type === 'sea' ||
+          type === 'obsidian'
+        ) {
+          ctx.fillStyle = '#0e0e0e';
+          ctx.fillRect(0, 0, w, h);
+          for (let y = 0; y < h; y += 6) {
+            ctx.strokeStyle = `rgba(255,255,255,${0.04 + (y % 18 === 0 ? 0.08 : 0.02)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 14) {
+              const dy =
+                Math.sin(x * 0.03 + y * 0.06 + t * 0.025) * 5 +
+                Math.cos(x * 0.015 - t * 0.01) * 4;
+              x === 0 ? ctx.moveTo(x, y + dy) : ctx.lineTo(x, y + dy);
+            }
+            ctx.stroke();
+          }
+        } else if (type === 'swirl' || type === 'stone' || type === 'foam') {
+          ctx.fillStyle = '#0b0b0b';
+          ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 22; i++) {
+            ctx.strokeStyle = `rgba(255,255,255,${i % 5 === 0 ? 0.25 : 0.08})`;
+            ctx.lineWidth = i % 5 === 0 ? 1.4 : 0.8;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 10) {
+              const y =
+                h * 0.5 +
+                Math.sin(x * 0.02 + i * 0.45 + t * 0.012) * (20 + i * 4) +
+                Math.cos(x * 0.04 - i) * 14;
+              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        } else if (type === 'bridge') {
+          ctx.fillStyle = '#0b0b0b';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(w * 0.46, h * 0.42, w * 0.22, 0.2, 2.2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(w * 0.56, h * 0.72, w * 0.2, 3.2, 5.2);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(w * 0.45, h * 0.5);
+          ctx.rotate(-0.48);
+          ctx.fillStyle = '#9c9c9c';
+          ctx.fillRect(-16, -h, 32, h * 2);
+          ctx.fillStyle = '#3a3a3a';
+          ctx.fillRect(-1, -h, 2, h * 2);
+          ctx.restore();
+        } else {
+          const grad = ctx.createRadialGradient(
+            w * (0.45 + mx * 0.005),
+            h * (0.4 + my * 0.005),
+            10,
+            w * 0.5,
+            h * 0.5,
+            w * 0.75,
+          );
+          grad.addColorStop(0, '#dcdcdc');
+          grad.addColorStop(0.45, '#424242');
+          grad.addColorStop(1, '#090909');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 10; i++) {
+            ctx.beginPath();
+            ctx.arc(
+              w * (0.2 + i * 0.08),
+              h * 0.9,
+              h * (0.35 + i * 0.05),
+              Math.PI,
+              Math.PI * 1.9,
+            );
+            ctx.stroke();
+          }
+        }
+      }
+
+      const artCanvases = Array.from(document.querySelectorAll('.mono-art'));
+      function sizeArtCanvases() {
+        artCanvases.forEach((c) => {
+          const rect = c.parentElement.getBoundingClientRect();
+          c.width = Math.max(240, Math.floor(rect.width));
+          c.height = Math.max(180, Math.floor(rect.height));
+        });
+      }
+      window.addEventListener('resize', sizeArtCanvases);
+      sizeArtCanvases();
+
+      let tick = 0;
+      function renderTextures() {
+        tick++;
+        artCanvases.forEach((c) => drawMonoArt(c, c.dataset.art, tick));
+        requestAnimationFrame(renderTextures);
+      }
+      renderTextures();
+
+      /* =========================================
+       4. SCROLL REVEAL
+    ========================================= */
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) en.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
     </script>
   </body>
 </html>
